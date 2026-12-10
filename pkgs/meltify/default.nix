@@ -9,37 +9,37 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    i686-linux = "074vkp25fd0dchby4ghzyz0dmlpjz1i0fhbndz70yd8ki9f2jcs7";
-    x86_64-linux = "1gpmj0jbf0s36g6ykplb1nkixl45z43f47j2l3bwainhvrgmdlcg";
-    armv6l-linux = "19wwnmpqpnajs3sgnh0r4kzvf628w3jhd6qf9c9m14q1c91z0d6b";
-    armv7l-linux = "1d8rw1l50lxjhz1il1wgar7zj4hmyd0ri0lj8w37crjfjypqb16v";
-    aarch64-linux = "1qbrsqwdhfhggdbwf0vy2f6183vvgcyjm35hh5ddkyrjgybwljmp";
-    x86_64-darwin = "1mr7kwqifizrjv1w30qqr845bhrm7f8yk0sf3m259i6073ravjcr";
-    aarch64-darwin = "1zzcb55j71hza57s11zw37chvd7rfr46qll3bnalhm317rc30ccb";
+    i686-linux = "0avi0fmq2xqlsz1bc4a0ihj34nsvsr3i3qibiq6j159q82zqpz1z";
+    x86_64-linux = "1823lqh1hmhcs0hx0bqrkpkmjn6k683bqvwmvlxn2agk63v7knxn";
+    armv6l-linux = "1dd4v0kjgdc6cn2128dhc19kxih6xrllnln14lywarcgdy243xc0";
+    armv7l-linux = "0krlrqgls8y8aal9ccs2g7waa0lv5sqbv362628iyc1y6y8j6amx";
+    aarch64-linux = "0n7gi9nmbkg75irn1hpcfcsnm4hnhi7wqjivcvyddgmj1519rar4";
+    x86_64-darwin = "08v93iwkyn4g1x4pz4dq75rzj62fxyl3xwwr6vy5sqd3ygvbm1j4";
+    aarch64-darwin = "1l11wn9fxw4x7c8zkjg25yspbiiml7l235wb3ql41n975bwla2yh";
   };
 
   urlMap = {
-    i686-linux = "https://github.com/ZenTenApp/meltify/releases/download/v0.1.33/meltify_0.1.33_Linux_i386.tar.gz";
-    x86_64-linux = "https://github.com/ZenTenApp/meltify/releases/download/v0.1.33/meltify_0.1.33_Linux_x86_64.tar.gz";
-    armv6l-linux = "https://github.com/ZenTenApp/meltify/releases/download/v0.1.33/meltify_0.1.33_Linux_armv6.tar.gz";
-    armv7l-linux = "https://github.com/ZenTenApp/meltify/releases/download/v0.1.33/meltify_0.1.33_Linux_armv7.tar.gz";
-    aarch64-linux = "https://github.com/ZenTenApp/meltify/releases/download/v0.1.33/meltify_0.1.33_Linux_arm64.tar.gz";
-    x86_64-darwin = "https://github.com/ZenTenApp/meltify/releases/download/v0.1.33/meltify_0.1.33_Darwin_x86_64.tar.gz";
-    aarch64-darwin = "https://github.com/ZenTenApp/meltify/releases/download/v0.1.33/meltify_0.1.33_Darwin_arm64.tar.gz";
+    i686-linux = "https://github.com/ZenTenApp/meltify/releases/download/v0.1.34/meltify_0.1.34_Linux_i386.tar.gz";
+    x86_64-linux = "https://github.com/ZenTenApp/meltify/releases/download/v0.1.34/meltify_0.1.34_Linux_x86_64.tar.gz";
+    armv6l-linux = "https://github.com/ZenTenApp/meltify/releases/download/v0.1.34/meltify_0.1.34_Linux_armv6.tar.gz";
+    armv7l-linux = "https://github.com/ZenTenApp/meltify/releases/download/v0.1.34/meltify_0.1.34_Linux_armv7.tar.gz";
+    aarch64-linux = "https://github.com/ZenTenApp/meltify/releases/download/v0.1.34/meltify_0.1.34_Linux_arm64.tar.gz";
+    x86_64-darwin = "https://github.com/ZenTenApp/meltify/releases/download/v0.1.34/meltify_0.1.34_Darwin_x86_64.tar.gz";
+    aarch64-darwin = "https://github.com/ZenTenApp/meltify/releases/download/v0.1.34/meltify_0.1.34_Darwin_arm64.tar.gz";
   };
   sourceRootMap = {
-    i686-linux = "meltify_0.1.33_Linux_i386";
-    x86_64-linux = "meltify_0.1.33_Linux_x86_64";
-    armv6l-linux = "meltify_0.1.33_Linux_armv6";
-    armv7l-linux = "meltify_0.1.33_Linux_armv7";
-    aarch64-linux = "meltify_0.1.33_Linux_arm64";
-    x86_64-darwin = "meltify_0.1.33_Darwin_x86_64";
-    aarch64-darwin = "meltify_0.1.33_Darwin_arm64";
+    i686-linux = "meltify_0.1.34_Linux_i386";
+    x86_64-linux = "meltify_0.1.34_Linux_x86_64";
+    armv6l-linux = "meltify_0.1.34_Linux_armv6";
+    armv7l-linux = "meltify_0.1.34_Linux_armv7";
+    aarch64-linux = "meltify_0.1.34_Linux_arm64";
+    x86_64-darwin = "meltify_0.1.34_Darwin_x86_64";
+    aarch64-darwin = "meltify_0.1.34_Darwin_arm64";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "meltify";
-  version = "0.1.33";
+  version = "0.1.34";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
@@ -58,6 +58,7 @@ stdenvNoCC.mkDerivation {
     cp -vr ./meltify-monero $out/bin/meltify-monero
     cp -vr ./meltify-polyseed $out/bin/meltify-polyseed
     cp -vr ./meltify-info $out/bin/meltify-info
+    cp -vr ./meltify-totp $out/bin/meltify-totp
     cp -vr ./meltify-pgp $out/bin/meltify-pgp
     cp -vr ./meltify-onion $out/bin/meltify-onion
     cp -vr ./meltify-rsa $out/bin/meltify-rsa
@@ -74,6 +75,7 @@ stdenvNoCC.mkDerivation {
     installManPage ./manpages/meltify-monero.1.gz
     installManPage ./manpages/meltify-polyseed.1.gz
     installManPage ./manpages/meltify-info.1.gz
+    installManPage ./manpages/meltify-totp.1.gz
     installManPage ./manpages/meltify-pgp.1.gz
     installManPage ./manpages/meltify-onion.1.gz
     installManPage ./manpages/meltify-rsa.1.gz
