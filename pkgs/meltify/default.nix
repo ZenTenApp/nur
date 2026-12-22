@@ -9,37 +9,37 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    i686-linux = "1xwgkpsx19yf37ck5gs6krfa816mqbn4qqhpppdfszgwr4jgap2z";
-    x86_64-linux = "1chc1glm4xpcybdrjbm427d2y945162dh73a2qdx8kdb3siy7dn4";
-    armv6l-linux = "09z8ygb57ghz29a0zj812q7ks1haszcbbik7gz11wf1qjsnc32wy";
-    armv7l-linux = "1fhmmm4pc22bwprbs433824s174rvac6vxciznrhbgga0jbdfnb3";
-    aarch64-linux = "1j988pqbkhx7skkn4zzfgsa1z9cd7z334daz7i7wkm4j53yzi5nz";
-    x86_64-darwin = "092adpz9dz8kdxg89vjzyj0vc0qr4rk8wjmfcx3fkq6cvdch5k77";
-    aarch64-darwin = "1c8178vy84qcmf4ggqv48ahlsc59ny3m6w7kip2zfh0am8jb6m4m";
+    i686-linux = "0zhx8dyidxx3nrw7jbal3a4bply9wymjfyd352xddn4kv1gi7xz1";
+    x86_64-linux = "1g3p42s74dzbqxkhffs1syh8gn6fifkvf9pj840g0bfigqgv7253";
+    armv6l-linux = "15v1f2xrgi2jw5f1mnlvbvclkcdqvahlyaqz163y71p3zrvpfy15";
+    armv7l-linux = "1vc0lldp3dz8lqwym14vxwq7d3ywj2p5m2c9nr2nznsqlgg5aqlg";
+    aarch64-linux = "0yg3rxhczyl3x0v7iqhdb6wcyyrli35kb3w505db6qjq9y1ynx2k";
+    x86_64-darwin = "1khx0sssd70dq6yb5bgnykvbf1xxl3xg6phpp2fhb9wsx0411rr3";
+    aarch64-darwin = "01rz8x4zv2qi5prnbwnj3mldygm5gnzawgd938za1c3n1gdck4r4";
   };
 
   urlMap = {
-    i686-linux = "https://github.com/ZenTenApp/meltify/releases/download/v0.1.37/meltify_0.1.37_Linux_i386.tar.gz";
-    x86_64-linux = "https://github.com/ZenTenApp/meltify/releases/download/v0.1.37/meltify_0.1.37_Linux_x86_64.tar.gz";
-    armv6l-linux = "https://github.com/ZenTenApp/meltify/releases/download/v0.1.37/meltify_0.1.37_Linux_armv6.tar.gz";
-    armv7l-linux = "https://github.com/ZenTenApp/meltify/releases/download/v0.1.37/meltify_0.1.37_Linux_armv7.tar.gz";
-    aarch64-linux = "https://github.com/ZenTenApp/meltify/releases/download/v0.1.37/meltify_0.1.37_Linux_arm64.tar.gz";
-    x86_64-darwin = "https://github.com/ZenTenApp/meltify/releases/download/v0.1.37/meltify_0.1.37_Darwin_x86_64.tar.gz";
-    aarch64-darwin = "https://github.com/ZenTenApp/meltify/releases/download/v0.1.37/meltify_0.1.37_Darwin_arm64.tar.gz";
+    i686-linux = "https://github.com/ZenTenApp/meltify/releases/download/v0.1.38/meltify_0.1.38_Linux_i386.tar.gz";
+    x86_64-linux = "https://github.com/ZenTenApp/meltify/releases/download/v0.1.38/meltify_0.1.38_Linux_x86_64.tar.gz";
+    armv6l-linux = "https://github.com/ZenTenApp/meltify/releases/download/v0.1.38/meltify_0.1.38_Linux_armv6.tar.gz";
+    armv7l-linux = "https://github.com/ZenTenApp/meltify/releases/download/v0.1.38/meltify_0.1.38_Linux_armv7.tar.gz";
+    aarch64-linux = "https://github.com/ZenTenApp/meltify/releases/download/v0.1.38/meltify_0.1.38_Linux_arm64.tar.gz";
+    x86_64-darwin = "https://github.com/ZenTenApp/meltify/releases/download/v0.1.38/meltify_0.1.38_Darwin_x86_64.tar.gz";
+    aarch64-darwin = "https://github.com/ZenTenApp/meltify/releases/download/v0.1.38/meltify_0.1.38_Darwin_arm64.tar.gz";
   };
   sourceRootMap = {
-    i686-linux = "meltify_0.1.37_Linux_i386";
-    x86_64-linux = "meltify_0.1.37_Linux_x86_64";
-    armv6l-linux = "meltify_0.1.37_Linux_armv6";
-    armv7l-linux = "meltify_0.1.37_Linux_armv7";
-    aarch64-linux = "meltify_0.1.37_Linux_arm64";
-    x86_64-darwin = "meltify_0.1.37_Darwin_x86_64";
-    aarch64-darwin = "meltify_0.1.37_Darwin_arm64";
+    i686-linux = "meltify_0.1.38_Linux_i386";
+    x86_64-linux = "meltify_0.1.38_Linux_x86_64";
+    armv6l-linux = "meltify_0.1.38_Linux_armv6";
+    armv7l-linux = "meltify_0.1.38_Linux_armv7";
+    aarch64-linux = "meltify_0.1.38_Linux_arm64";
+    x86_64-darwin = "meltify_0.1.38_Darwin_x86_64";
+    aarch64-darwin = "meltify_0.1.38_Darwin_arm64";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "meltify";
-  version = "0.1.37";
+  version = "0.1.38";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
